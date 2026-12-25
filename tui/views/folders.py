@@ -5,12 +5,10 @@ from textual.widgets import (
     Markdown,
 )
 
-from tui.controllers.folder import get_folders_markdown
-
 
 def get_folders_view() -> Container:
-    """Builds the folders view."""
+    """Builds the folders view with a placeholder until data loads."""
     return Container(
-        Markdown(get_folders_markdown()),
+        Markdown("Loading Folders..."),
         id="folders",
     )

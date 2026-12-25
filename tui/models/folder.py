@@ -17,5 +17,5 @@ class Folder(CamelCaseModel):
     """
 
     name: str = Field(..., pattern=GCP_FOLDER_NAME)
-    parent: str = Field(..., pattern=GCP_FOLDER_NAME)
     display_name: str = Field(..., pattern=GCP_FOLDER_DISPLAY_NAME)
+    children: dict[str, "Folder"] = {}
