@@ -5,7 +5,6 @@ from pydantic import Field
 from tui.models.camel_case import CamelCaseModel
 
 GCP_FOLDER_NAME = r"^(folders|organizations)/[0-9]+$"
-GCP_FOLDER_DISPLAY_NAME = r"^[a-zA-Z0-9][a-zA-Z0-9 _-]{1,28}[a-zA-Z0-9]$"
 
 
 class Folder(CamelCaseModel):
@@ -18,4 +17,16 @@ class Folder(CamelCaseModel):
 
     name: str = Field(..., pattern=GCP_FOLDER_NAME)
     parent: str = Field(..., pattern=GCP_FOLDER_NAME)
-    display_name: str = Field(..., pattern=GCP_FOLDER_DISPLAY_NAME)
+
+
+class GCPFolder(CamelCaseModel):
+    """Represents a GCP folder.
+
+    Attributes:
+        name: The name of the folder.
+        parent: The parent of the folder.
+        display_name: The display name of the folder.
+    """
+
+    parent: Folder
+    children: list[Folder] = []
